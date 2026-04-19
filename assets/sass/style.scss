@@ -1,0 +1,185 @@
+@use "sass:map";
+
+// =================================
+//  メディアクエリ
+// =================================
+
+$breakpoints: (
+  sm: "screen and (min-width: 600px)",
+  md: "screen and (min-width: 768px)",
+  lg: "screen and (min-width: 900px)",
+  xl: "screen and (min-width: 1230px)",
+);
+
+@mixin mq($breakpoint: sm) {
+  @media #{map.get($breakpoints, $breakpoint)} {
+    @content;
+  }
+}
+
+//===========================================
+//   レイアウト
+//===========================================
+$pc-inner: 1240px;
+$pc-sidePadding: 100px;
+$pc-narrow-inner: 1160px;
+$breakpoint: 768px;
+$sp-sidePadding: 15px;
+$pc-camp: 1280px;
+$sp-camp: 375px;
+$sp-inner: 345px;
+$header-height-sp: 62px;
+$header-height-pc: 93px;
+
+//===========================================
+//   フォント
+//===========================================
+
+$ff-ja: "Noto Sans JP", sans-serif;
+$ff-m: 500;
+
+//===========================================
+//   カラー
+//===========================================
+$color-text: #333333;
+$color-main: #2d3a69;
+$color-bg: #fdfdfd;
+$accent-color: #ff9e40;
+
+//===========================================
+//   z-index
+//===========================================
+
+$z-header: 1000;
+$z-drawer: 900;
+$z-modal: 1000;
+
+//===========================================
+//   hiddenクラス
+//===========================================
+
+.show-md {
+  display: none;
+}
+
+@include mq(sm) {
+  .hidden-sm {
+    display: none;
+  }
+}
+@include mq(md) {
+  .hidden-md {
+    display: none;
+  }
+}
+@include mq(lg) {
+  .hidden-lg {
+    display: none;
+  }
+}
+@include mq(xl) {
+  .hidden-xl {
+    display: none;
+  }
+}
+@include mq(md) {
+  .show-md {
+    display: inline;
+  }
+}
+
+//===========================================
+//   共通化クラス
+//===========================================
+
+body {
+  color: $color-text;
+  font-family: $ff-ja;
+  font-size: 16px;
+  font-weight: $ff-m;
+  line-height: 150%;
+  letter-spacing: 0.32px;
+
+  @include mq(md) {
+    font-size: 18px;
+    line-height: 155%;
+    letter-spacing: 0.36px;
+  }
+
+  &.is-fixed {
+    overflow: hidden;
+    height: 100%;
+  }
+}
+
+.inner {
+  padding-top: 50px;
+  padding-bottom: 50px;
+  padding-right: $sp-sidePadding;
+  padding-left: $sp-sidePadding;
+
+  @include mq(md) {
+    padding-top: 60px;
+    padding-bottom: 60px;
+    padding-right: 50px;
+    padding-left: 50px;
+  }
+
+  @include mq(xl) {
+    padding-top: 100px;
+    padding-bottom: 100px;
+    padding-right: $pc-sidePadding;
+    padding-left: $pc-sidePadding;
+  }
+}
+
+// ================================
+//  初期設定 CSS
+// ================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: $color-bg;
+}
+
+main {
+  margin-top: $header-height-sp;
+
+  @include mq(md) {
+    margin-top: $header-height-pc;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+}
+
+li {
+  list-style: none;
+}
+
+p {
+  margin: 0;
+}
+
+// ================================
+//  本題のCSS
+// ================================
